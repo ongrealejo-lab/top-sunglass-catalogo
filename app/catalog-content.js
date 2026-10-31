@@ -1092,6 +1092,7 @@ export const catalogHtml = `<div class="announce-bar">Aproveite: comprando a par
         <div class="buy-row">
           <span class="price">R$ 29,90</span>
           <a class="pill" href="https://wa.me/5511940249381?text=Oi%21%20Tenho%20interesse%20no%20TOP%20Bambu%20%28R%24%2029%2C90%29%20da%20TOP%20Sunglass." target="_blank" rel="noopener">Comprar no WhatsApp</a>
+          <button type="button" class="pill" data-checkout="bambu">Pagar online (cartão ou Pix)</button>
         </div>
       </div>
     </article>

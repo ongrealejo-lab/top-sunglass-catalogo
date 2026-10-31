@@ -114,6 +114,33 @@ export default function Home() {
     };
   }, []);
 
+  // ── CHECKOUT (EXEMPLO) ────────────────────────────────
+  useEffect(() => {
+    async function onClick(e) {
+      const btn = e.target.closest("[data-checkout]");
+      if (!btn) return;
+      btn.disabled = true;
+      const texto = btn.textContent;
+      btn.textContent = "Abrindo pagamento...";
+      try {
+        const res = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sku: btn.dataset.checkout }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.url) throw new Error(data.erro || "erro");
+        window.location.href = data.url;
+      } catch (err) {
+        alert("Não foi possível abrir o pagamento agora. Peça pelo WhatsApp, por favor.");
+        btn.disabled = false;
+        btn.textContent = texto;
+      }
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: catalogStyle }} />
