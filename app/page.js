@@ -61,6 +61,35 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
+  // ── AFILIADOS (?ref=codigo) ───────────────────────────
+  // Guarda o código por 30 dias e acrescenta "Indicação: codigo" em toda mensagem do WhatsApp.
+  useEffect(() => {
+    const KEY = "ts_ref";
+    const DAYS = 30;
+    const clean = (v) => (v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+
+    let ref = clean(new URLSearchParams(window.location.search).get("ref"));
+    try {
+      if (ref) {
+        localStorage.setItem(KEY, JSON.stringify({ ref, exp: Date.now() + DAYS * 864e5 }));
+      } else {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (saved && saved.exp > Date.now()) ref = clean(saved.ref);
+      }
+    } catch (e) {}
+    if (!ref) return;
+
+    document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
+      try {
+        const url = new URL(a.href);
+        const text = url.searchParams.get("text") || "Oi! Vim pelo site da TOP Sunglass.";
+        if (text.includes("Indicação:")) return;
+        url.searchParams.set("text", `${text}\n\nIndicação: ${ref}`);
+        a.href = url.toString();
+      } catch (e) {}
+    });
+  }, []);
+
   // ── LIGHTBOX ──────────────────────────────────────────
   useEffect(() => {
     const lightbox = document.getElementById("lightbox");
